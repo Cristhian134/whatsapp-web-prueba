@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  whatsapp-dev:
+    container_name: whatsapp-dev
+    build: .
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - wwebjs_auth:/app/.wwebjs_auth
+    stdin_open: true
+    tty: true
+
+volumes:
+  wwebjs_auth:
