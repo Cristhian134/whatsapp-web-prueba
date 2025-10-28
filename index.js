@@ -3,16 +3,10 @@ const qrcode = require("qrcode-terminal");
 
 const chromiumPath = process.env.CHROME_PATH || "/usr/bin/chromium";
 
-const originalConsoleError = console.error;
-console.error = function(...args) {
-  const timestamp = new Date().toISOString();
-  originalConsoleError(`[${timestamp}]`, ...args);
-};
-
 (async function main() {
   const client = new Client({
     authStrategy: new LocalAuth({
-      clientId: "test-session"
+      clientId: "test-session",
     }),
     puppeteer: {
       executablePath: chromiumPath,
@@ -24,13 +18,14 @@ console.error = function(...args) {
         "--disable-accelerated-2d-canvas",
         "--no-first-run",
         "--no-zygote",
-        "--disable-gpu"
-      ]
+        "--disable-gpu",
+      ],
     },
     webVersionCache: {
       type: "remote",
-      remotePath: "https://raw.githubusercontent.com/wppconnect-team/wa-version/main/html/2.2412.54.html"
-    }
+      remotePath:
+        "https://raw.githubusercontent.com/wppconnect-team/wa-version/main/html/2.2412.54.html",
+    },
   });
 
   client.on("qr", (qr) => {
@@ -75,12 +70,5 @@ console.error = function(...args) {
     console.log(`⏳ Cargando... ${percent}% - ${message}`);
   });
 
-  try {
-    console.log("🔄 Inicializando cliente de WhatsApp...\n");
-    await client.initialize();
-  } catch (error) {
-    console.error("❌ Error al inicializar el cliente:", error.message);
-    console.error("Stack trace:", error.stack);
-    process.exit(1);
-  }
+  await client.initialize();
 })();
